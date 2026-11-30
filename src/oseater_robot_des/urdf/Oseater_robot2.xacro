@@ -1,0 +1,2407 @@
+<?xml version="1.0"?>
+<robot name="oseater_robot" xmlns:xacro="http://ros.org/wiki/xacro">
+
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="-0.0756615150187702 3.22311161576883E-05 0.282973086932774"
+        rpy="0 0 0" />
+      <mass
+        value="192.739640082666" />
+      <inertia
+        ixx="21.5587477798532"
+        ixy="-0.00221241365000627"
+        ixz="9.85078190409459"
+        iyy="41.9744226594601"
+        iyz="0.000384318879172838"
+        izz="32.9745253616345" />
+    </inertial>
+    <visual>
+      <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+
+      <!-- <origin
+        xyz="-0.1 3.22311161576883E-05 0.45"
+        rpy="1.5708 0 1.5708" /> -->
+      <geometry>
+        <!-- <mesh
+          filename="file://$(find oseater_robot_des)/meshes/Oseater_Assembly_part1.dae" scale="0.001 0.001
+        0.001"/> -->
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/base_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.2 0.2 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+
+  <link
+    name="front_left_wheel">
+    <inertial>
+      <origin
+        xyz="3.55185120100021E-05 -0.000131967465675091 -0.00451042671477841"
+        rpy="0 0 0" />
+      <mass
+        value="0.461238473771816" />
+      <inertia
+        ixx="0.00020729498877591"
+        ixy="-1.02044787476426E-06"
+        ixz="5.65355834519635E-09"
+        iyy="0.000210845420439456"
+        iyz="-2.32612427902135E-08"
+        izz="0.000371463016484734" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/front_left_wheel.STL" />
+      </geometry>
+
+      <material name="">
+
+        <color rgba="0.2 0.5 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/front_left_wheel.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+
+  <link name="front_right_wheel">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="2" />
+      <inertia ixx="0.145833" ixy="0" ixz="0" iyy="0.145833" iyz="0" izz="0.125" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/front_right_wheel.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.2 0.5 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/front_right_wheel.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="rear_left_wheel">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="2" />
+      <inertia ixx="0.145833" ixy="0" ixz="0" iyy="0.145833" iyz="0" izz="0.125" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/rear_left_wheel.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.2 0.9 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/rear_left_wheel.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="rear_right_wheel">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="2" />
+      <inertia ixx="0.145833" ixy="0" ixz="0" iyy="0.145833" iyz="0" izz="0.125" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/rear_right_wheel.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.2 0.9 0.2 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/rear_right_wheel.STL" />
+      </geometry>
+    </collision>
+  </link>
+
+
+  <joint
+    name="front_left_wheel_joint"
+    type="continuous">
+    <origin
+      xyz="0.521944068674439 0.283000000000001 -0.088094320631308"
+      rpy="1.5707963267949 0 -3.14159265358979" />
+    <parent
+      link="base_link" />
+    <child
+      link="front_left_wheel" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+
+  <joint name="front_right_wheel_joint" type="continuous">
+    <origin
+      xyz="0.52194 -0.283 -0.088094"
+      rpy="1.5708 0 0" />
+    <parent link="base_link" />
+    <child link="front_right_wheel" />
+    <axis xyz="0 0 -1" />
+  </joint>
+
+  <joint name="rear_left_wheel_joint" type="continuous">
+    <origin
+      xyz="-0.52806 0.283 -0.037094"
+      rpy="1.5708 0 3.1416" />
+    <parent link="base_link" />
+    <child link="rear_left_wheel" />
+    <axis xyz="0 0 1" />
+  </joint>
+
+  <joint name="rear_right_wheel_joint" type="continuous">
+    <origin
+      xyz="-0.52806 -0.283 -0.037094"
+      rpy="1.5708 0 0" />
+    <parent link="base_link" />
+    <child link="rear_right_wheel" />
+    <axis xyz="0 0 -1" />
+  </joint>
+
+  <link
+    name="small_roll_1_Left">
+    <inertial>
+      <origin
+        xyz="-4.48542613051828E-08 -3.58621182416918E-07 -0.0205456725008926"
+        rpy="0 0 0" />
+      <mass
+        value="0.0134691968103802" />
+      <inertia
+        ixx="2.7244575071662E-06"
+        ixy="1.42053800109945E-10"
+        ixz="-2.33725881881283E-12"
+        iyy="2.72479338160013E-06"
+        iyz="6.31414449549046E-12"
+        izz="3.84037489483724E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/small_roll_1_Left.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/small_roll_1_Left.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="small_roll_1_joint_Left"
+    type="continuous">
+    <origin
+      xyz="-0.069384 0.083732 -0.0061768"
+      rpy="0.3902 -1.5708 0" />
+    <parent
+      link="front_left_wheel" />
+    <child
+      link="small_roll_1_Left" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="small_roll_2_Left">
+    <inertial>
+      <origin
+        xyz="-6.24208360555656E-08 5.68801832745436E-07 -0.0205456991540834"
+        rpy="0 0 0" />
+      <mass
+        value="0.0134691371764839" />
+      <inertia
+        ixx="2.7244165146022E-06"
+        ixy="-1.32967109886591E-10"
+        ixz="7.3846600380472E-14"
+        iyy="2.72482813360627E-06"
+        iyz="-2.33789331045122E-11"
+        izz="3.84037389037963E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/small_roll_2_Left.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/small_roll_2_Left.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="small_roll_2_joint_Left"
+    type="continuous">
+    <origin
+      xyz="-0.10535 0.026958 -0.0061768"
+      rpy="1.0185 -1.5708 0" />
+    <parent
+      link="front_left_wheel" />
+    <child
+      link="small_roll_2_Left" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="small_roll_3_Left">
+    <inertial>
+      <origin
+        xyz="-9.63215451843524E-08 3.59686818773852E-07 -0.0205457157823517"
+        rpy="0 0 0" />
+      <mass
+        value="0.0134690868176823" />
+      <inertia
+        ixx="2.72437060756082E-06"
+        ixy="-9.87920578574214E-11"
+        ixz="3.2320242444396E-12"
+        iyy="2.72488774067762E-06"
+        iyz="-6.47520788107194E-12"
+        izz="3.84039200837654E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/small_roll_3_Left.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/small_roll_3_Left.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="small_roll_3_joint_Left"
+    type="continuous">
+    <origin
+      xyz="-0.10108 -0.040114 -0.0061768"
+      rpy="1.4932 1.5708 0" />
+    <parent
+      link="front_left_wheel" />
+    <child
+      link="small_roll_3_Left" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="small_roll_4_Left">
+    <inertial>
+      <origin
+        xyz="1.75116398049013E-08 2.87044476410259E-07 0.0205456866052602"
+        rpy="0 0 0" />
+      <mass
+        value="0.0134691641740568" />
+      <inertia
+        ixx="2.72445737754158E-06"
+        ixy="-1.04922451649358E-10"
+        ixz="-3.0649000725099E-12"
+        iyy="2.7247706524569E-06"
+        iyz="-3.76257722467205E-13"
+        izz="3.84035390948638E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/small_roll_4_Left.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/small_roll_4_Left.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="small_roll_4_joint_Left"
+    type="continuous">
+    <origin
+      xyz="-0.0581930332597442 -0.0918632325556719 -0.0061767523953562"
+      rpy="-0.8633 -1.5707963267949 0" />
+    <parent
+      link="front_left_wheel" />
+    <child
+      link="small_roll_4_Left" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+  <link
+    name="small_roll_5_Left">
+    <inertial>
+      <origin
+        xyz="-1.51071767318101E-07 3.3467828952638E-08 0.020545686251449"
+        rpy="0 0 0" />
+      <mass
+        value="0.0134689204939182" />
+      <inertia
+        ixx="2.72449457938763E-06"
+        ixy="-2.42549793615484E-10"
+        ixz="-1.3081516358758E-14"
+        iyy="2.72470779865121E-06"
+        iyz="-1.17877582248071E-11"
+        izz="3.8403322091227E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/small_roll_5_Left.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/small_roll_5_Left.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="small_roll_5_joint_Left"
+    type="continuous">
+    <origin
+      xyz="0.00691670046277748 -0.108523923032 -0.00617675239535609"
+      rpy="-0.235 -1.5707963267949 0" />
+    <parent
+      link="front_left_wheel" />
+    <child
+      link="small_roll_5_Left" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+  <link
+    name="small_roll_6_Left">
+    <inertial>
+      <origin
+        xyz="-5.13146838687639E-07 6.75969382135655E-07 0.0205456681552314"
+        rpy="0 0 0" />
+      <mass
+        value="0.0134690757282326" />
+      <inertia
+        ixx="2.72473090707583E-06"
+        ixy="-2.28017318923237E-10"
+        ixz="-1.16615417146272E-12"
+        iyy="2.72447813200335E-06"
+        iyz="3.8923485078249E-12"
+        izz="3.84033536960157E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/small_roll_6_Left.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/small_roll_6_Left.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="small_roll_6_joint_Left"
+    type="continuous">
+    <origin
+      xyz="0.0693844896985223 -0.0837321635025824 -0.00617675239535598"
+      rpy="0.391 -1.5707963267949 0" />
+    <parent
+      link="front_left_wheel" />
+    <child
+      link="small_roll_6_Left" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+  <link
+    name="small_roll_7_Left">
+    <inertial>
+      <origin
+        xyz="-4.14702994167016E-09 3.27871361838206E-07 -0.020545669796764"
+        rpy="0 0 0" />
+      <mass
+        value="0.0134692378460817" />
+      <inertia
+        ixx="2.72451976533892E-06"
+        ixy="1.42203545508912E-10"
+        ixz="-2.05846013687402E-12"
+        iyy="2.72472686218216E-06"
+        iyz="-4.19855090354014E-12"
+        izz="3.84037008636511E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/small_roll_7_Left.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/small_roll_7_Left.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="small_roll_7_joint_Left"
+    type="continuous">
+    <origin
+      xyz="0.105349762161498 -0.0269575634667413 -0.00617675239535598"
+      rpy="-2.119 -1.5707963267949 0" />
+    <parent
+      link="front_left_wheel" />
+    <child
+      link="small_roll_7_Left" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="small_roll_8_Left">
+    <inertial>
+      <origin
+        xyz="3.21551465454206E-08 1.78689158358836E-07 -0.0205457098179436"
+        rpy="0 0 0" />
+      <mass
+        value="0.0134689227705458" />
+      <inertia
+        ixx="2.72443833481248E-06"
+        ixy="1.8566889374319E-10"
+        ixz="2.87264308022295E-13"
+        iyy="2.72477814785476E-06"
+        iyz="1.01513702149037E-11"
+        izz="3.84035037142271E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/small_roll_8_Left.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/small_roll_8_Left.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="small_roll_8_joint_Left"
+    type="continuous">
+    <origin
+      xyz="0.101075006185499 0.0401139095595123 -0.00617675239535598"
+      rpy="-1.492 -1.5707963267949 0" />
+    <parent
+      link="front_left_wheel" />
+    <child
+      link="small_roll_8_Left" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="small_roll_9_Left">
+    <inertial>
+      <origin
+        xyz="2.45882226690419E-07 -4.17318849144088E-07 0.0205457195947936"
+        rpy="0 0 0" />
+      <mass
+        value="0.0134690648085576" />
+      <inertia
+        ixx="2.72448909377221E-06"
+        ixy="-1.83337175530363E-10"
+        ixz="1.05525582870193E-11"
+        iyy="2.72474056925636E-06"
+        iyz="-1.75761856352289E-11"
+        izz="3.8403620677981E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/small_roll_9_Left.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/small_roll_9_Left.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="small_roll_9_joint_Left"
+    type="continuous">
+    <origin
+      xyz="0.0581930332597467 0.0918632325556714 -0.00617675239535609"
+      rpy="0.864840649246372 1.5707963267949 0" />
+    <parent
+      link="front_left_wheel" />
+    <child
+      link="small_roll_9_Left" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+  <link
+    name="small_roll_10_Left">
+    <inertial>
+      <origin
+        xyz="-2.11937668526119E-08 3.3040634769832E-07 0.020545677296812"
+        rpy="0 0 0" />
+      <mass
+        value="0.0134692290111677" />
+      <inertia
+        ixx="2.72451552938937E-06"
+        ixy="-1.64815625892908E-10"
+        ixz="-1.98035383638511E-12"
+        iyy="2.72475807562457E-06"
+        iyz="8.04174328141577E-12"
+        izz="3.8404005006825E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/small_roll_10_Left.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/small_roll_10_Left.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="small_roll_10_joint_Left"
+    type="continuous">
+    <origin
+      xyz="-0.00691670046277615 0.108523923032 -0.0061767523953562"
+      rpy="0.176765720933502 1.57079631189374 -0.0597563975949078" />
+    <parent
+      link="front_left_wheel" />
+    <child
+      link="small_roll_10_Left" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+  <link
+    name="big_roll_1_Left">
+    <inertial>
+      <origin
+        xyz="-3.70093747981137E-07 -6.54012489942346E-07 -0.0133343120054328"
+        rpy="0 0 0" />
+      <mass
+        value="0.0297381732917662" />
+      <inertia
+        ixx="1.24237182811477E-05"
+        ixy="2.0608429632483E-10"
+        ixz="7.51266770147588E-11"
+        iyy="1.24243902524616E-05"
+        iyz="8.34341794219608E-11"
+        izz="1.73643380403833E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/big_roll_1_Left.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/big_roll_1_Left.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="big_roll_1_joint_Left"
+    type="continuous">
+    <origin
+      xyz="-0.00877772715363934 0.0995688084571712 -0.00621164281077791"
+      rpy="-2.75 -1.5707963267949 0" />
+    <parent
+      link="front_left_wheel" />
+    <child
+      link="big_roll_1_Left" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+  <link
+    name="big_roll_2_Left">
+    <inertial>
+      <origin
+        xyz="-1.6770559085888E-07 -3.73835779221565E-07 0.0133343218930242"
+        rpy="0 0 0" />
+      <mass
+        value="0.0297380517537334" />
+      <inertia
+        ixx="1.24238099063418E-05"
+        ixy="-2.60351030540358E-10"
+        ixz="-1.04032728499161E-10"
+        iyy="1.24242042116744E-05"
+        iyz="3.62726117982081E-11"
+        izz="1.73642480071191E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/big_roll_2_Left.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/big_roll_2_Left.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="big_roll_2_joint_Left"
+    type="continuous">
+    <origin
+      xyz="-0.0656264076387401 0.075393439581958 -0.00621164281077813"
+      rpy="1.03 -1.5707963267949 0" />
+    <parent
+      link="front_left_wheel" />
+    <child
+      link="big_roll_2_Left" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="big_roll_3_Left">
+    <inertial>
+      <origin
+        xyz="1.29324238873352E-07 6.97041488306738E-07 0.0133342943189442"
+        rpy="0 0 0" />
+      <mass
+        value="0.0297381132124108" />
+      <inertia
+        ixx="1.24240947987318E-05"
+        ixy="-2.57185830724851E-11"
+        ixz="9.07105704027265E-12"
+        iyy="1.24240379926852E-05"
+        iyz="9.03133631352204E-11"
+        izz="1.7364350155087E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/big_roll_3_Left.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/big_roll_3_Left.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="big_roll_3_joint_Left"
+    type="continuous">
+    <origin
+      xyz="-0.0974080309653971 0.0224203393151983 -0.00621164281077824"
+      rpy="1.65315917996434 -1.5707963267949 0" />
+    <parent
+      link="front_left_wheel" />
+    <child
+      link="big_roll_3_Left" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="big_roll_4_Left">
+    <inertial>
+      <origin
+        xyz="-3.48669223937392E-07 -6.50882254982221E-07 0.0133342594133575"
+        rpy="0 0 0" />
+      <mass
+        value="0.0297381698850029" />
+      <inertia
+        ixx="1.24240350099403E-05"
+        ixy="5.2071256598085E-11"
+        ixz="-3.17562722284339E-11"
+        iyy="1.24238365675983E-05"
+        iyz="-8.0634323116449E-11"
+        izz="1.73640564278499E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/big_roll_4_Left.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/big_roll_4_Left.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="big_roll_4_joint_Left"
+    type="continuous">
+    <origin
+      xyz="-0.0919830972404738 -0.0391165685306618 -0.00621164281077813"
+      rpy="0.864840649246379 1.5707963267949 0" />
+    <parent
+      link="front_left_wheel" />
+    <child
+      link="big_roll_4_Left" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="big_roll_5_Left">
+    <inertial>
+      <origin
+        xyz="1.02555350545153E-07 5.5420115180338E-07 -0.0133343447541412"
+        rpy="0 0 0" />
+      <mass
+        value="0.0297379942706208" />
+      <inertia
+        ixx="1.24236729262548E-05"
+        ixy="-2.30604678385205E-10"
+        ixz="-4.85865045544554E-11"
+        iyy="1.24244435622429E-05"
+        iyz="-9.04809827559914E-11"
+        izz="1.73643679406637E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/big_roll_5_Left.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/big_roll_5_Left.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="big_roll_5_joint_Left"
+    type="continuous">
+    <origin
+      xyz="-0.0514237467601764 -0.0857122767210732 -0.00621164281077802"
+      rpy="-0.235 -1.5707963267949 0" />
+    <parent
+      link="front_left_wheel" />
+    <child
+      link="big_roll_5_Left" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+  <link
+    name="big_roll_6_Left">
+    <inertial>
+      <origin
+        xyz="3.22940678754158E-07 -5.69080728596294E-07 -0.0133342338589097"
+        rpy="0 0 0" />
+      <mass
+        value="0.0297382842527952" />
+      <inertia
+        ixx="1.24240002893402E-05"
+        ixy="-1.35646307468602E-10"
+        ixz="-2.98948976112084E-11"
+        iyy="1.24240042645095E-05"
+        iyz="6.57339803761623E-11"
+        izz="1.73641819331888E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/big_roll_6_Left.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/big_roll_6_Left.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="big_roll_6_joint_Left"
+    type="continuous">
+    <origin
+      xyz="0.00877772715364289 -0.099568808457172 -0.00621164281077791"
+      rpy="0.391 -1.5707963267949 0" />
+    <parent
+      link="front_left_wheel" />
+    <child
+      link="big_roll_6_Left" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+  <link
+    name="big_roll_7_Left">
+    <inertial>
+      <origin
+        xyz="2.42610582068536E-07 -5.54515665829314E-07 0.0133343346066157"
+        rpy="0 0 0" />
+      <mass
+        value="0.0297379896592855" />
+      <inertia
+        ixx="1.24235695981073E-05"
+        ixy="5.53502729251033E-11"
+        ixz="5.90300394138187E-11"
+        iyy="1.24244141212463E-05"
+        iyz="-9.81273572682164E-11"
+        izz="1.7364221143071E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/big_roll_7_Left.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/big_roll_7_Left.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="big_roll_7_joint_Left"
+    type="continuous">
+    <origin
+      xyz="0.0656264076387436 -0.0753934395819584 -0.00621164281077791"
+      rpy="-2.11989 -1.5707963267949 0" />
+    <parent
+      link="front_left_wheel" />
+    <child
+      link="big_roll_7_Left" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="big_roll_8_Left">
+    <inertial>
+      <origin
+        xyz="9.9165511135979E-08 4.54701785335132E-07 0.0133343519468264"
+        rpy="0 0 0" />
+      <mass
+        value="0.0297379822263165" />
+      <inertia
+        ixx="1.24240786952631E-05"
+        ixy="2.67016990070756E-10"
+        ixz="3.24548525366672E-11"
+        iyy="1.24241189923551E-05"
+        iyz="1.03613768243198E-10"
+        izz="1.73644589054326E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/big_roll_8_Left.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/big_roll_8_Left.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="big_roll_8_joint_Left"
+    type="continuous">
+    <origin
+      xyz="0.0974080309654002 -0.0224203393151985 -0.0062116428107778"
+      rpy="-1.4916 -1.5707963267949 0" />
+    <parent
+      link="front_left_wheel" />
+    <child
+      link="big_roll_8_Left" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="big_roll_9_Left">
+    <inertial>
+      <origin
+        xyz="-8.66101868002289E-08 5.57800377221085E-07 0.0133343283700192"
+        rpy="0 0 0" />
+      <mass
+        value="0.029738002109291" />
+      <inertia
+        ixx="1.2423802847732E-05"
+        ixy="2.75804012264771E-10"
+        ixz="-1.2732218203375E-11"
+        iyy="1.24241697425354E-05"
+        iyz="1.16985542298761E-10"
+        izz="1.73642073167616E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/big_roll_9_Left.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/big_roll_9_Left.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="big_roll_9_joint_Left"
+    type="continuous">
+    <origin
+      xyz="0.0919830972404767 0.0391165685306616 -0.0062116428107778"
+      rpy="-0.864 -1.5707963267949 0" />
+    <parent
+      link="front_left_wheel" />
+    <child
+      link="big_roll_9_Left" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="big_roll_10_Left">
+    <inertial>
+      <origin
+        xyz="-2.53956365603436E-07 8.74767981245972E-07 -0.0133342438695734"
+        rpy="0 0 0" />
+      <mass
+        value="0.0297383675597669" />
+      <inertia
+        ixx="1.24240461472639E-05"
+        ixy="-7.48113668510324E-11"
+        ixz="1.48574237270864E-11"
+        iyy="1.24240871370791E-05"
+        iyz="-7.61022288754289E-11"
+        izz="1.73643212808606E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/big_roll_10_Left.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/big_roll_10_Left.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="big_roll_10_joint_Left"
+    type="continuous">
+    <origin
+      xyz="0.0514237467601781 0.0857122767210732 -0.00621164281077791"
+      rpy="2.95 -1.5707963267949 0" />
+    <parent
+      link="front_left_wheel" />
+    <child
+      link="big_roll_10_Left" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+
+  <link
+    name="small_roll_1_right">
+    <inertial>
+      <origin
+        xyz="5.13146844627332E-07 6.75969378471919E-07 -0.0205456681552321"
+        rpy="0 0 0" />
+      <mass
+        value="0.0134690757282317" />
+      <inertia
+        ixx="2.72473090707578E-06"
+        ixy="2.28017318946921E-10"
+        ixz="-1.16615419227691E-12"
+        iyy="2.72447813200324E-06"
+        iyz="-3.89234851925985E-12"
+        izz="3.84033536960141E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/small_roll_1_right.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/small_roll_1_right.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="small_roll_1_joint_right"
+    type="continuous">
+    <origin
+      xyz="0.00994985727677555 0.108287963115569 -0.00617675239535628"
+      rpy="-0.391 -1.5707963267949 0" />
+    <parent
+      link="front_right_wheel" />
+    <child
+      link="small_roll_1_right" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="small_roll_2_right">
+    <inertial>
+      <origin
+        xyz="-1.51071767623412E-07 -3.34678288693713E-08 -0.020545686251449"
+        rpy="0 0 0" />
+      <mass
+        value="0.0134689204939186" />
+      <inertia
+        ixx="2.72449457938766E-06"
+        ixy="2.42549793636125E-10"
+        ixz="1.30814965320626E-14"
+        iyy="2.72470779865132E-06"
+        iyz="-1.17877581888082E-11"
+        izz="3.84033220912281E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/small_roll_2_right.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/small_roll_2_right.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="small_roll_2_joint_right"
+    type="continuous">
+    <origin
+      xyz="-0.055600464091609 0.0934551818164564 -0.00617675239535581"
+      rpy="2.90507053506135 1.5707963267949 0" />
+    <parent
+      link="front_right_wheel" />
+    <child
+      link="small_roll_2_right" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="small_roll_3_right">
+    <inertial>
+      <origin
+        xyz="1.75116389167229E-08 -2.87044476299236E-07 -0.0205456866052596"
+        rpy="0 0 0" />
+      <mass
+        value="0.0134691641740573" />
+      <inertia
+        ixx="2.72445737754163E-06"
+        ixy="1.04922451638401E-10"
+        ixz="3.06490008228848E-12"
+        iyy="2.7247706524569E-06"
+        iyz="-3.76257729243469E-13"
+        izz="3.84035390948641E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/small_roll_3_right.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/small_roll_3_right.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="small_roll_3_joint_right"
+    type="continuous">
+    <origin
+      xyz="-0.0999132979672734 0.0429256974882586 -0.00617675239535551"
+      rpy="2.2767520043434 1.5707963267949 0" />
+    <parent
+      link="front_right_wheel" />
+    <child
+      link="small_roll_3_right" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="small_roll_4_right">
+    <inertial>
+      <origin
+        xyz="-9.63215543159368E-08 3.59686814999094E-07 -0.020545715782305"
+        rpy="0 0 0" />
+      <mass
+        value="0.0134690868176825" />
+      <inertia
+        ixx="2.72437060756085E-06"
+        ixy="-9.87920578472646E-11"
+        ixz="3.23202422540192E-12"
+        iyy="2.72488774067764E-06"
+        iyz="-6.47520785133314E-12"
+        izz="3.84039200837656E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/small_roll_4_right.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/small_roll_4_right.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="small_roll_4_joint_right"
+    type="continuous">
+    <origin
+      xyz="-0.106062647947541 -0.0239999442896578 -0.00617675239535548"
+      rpy="1.4843347362544 -1.5707963267949 0" />
+    <parent
+      link="front_right_wheel" />
+    <child
+      link="small_roll_4_right" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="small_roll_5_right">
+    <inertial>
+      <origin
+        xyz="-4.14702944206979E-09 3.27871362726384E-07 -0.0205456697967639"
+        rpy="0 0 0" />
+      <mass
+        value="0.0134692378460808" />
+      <inertia
+        ixx="2.72451976533879E-06"
+        ixy="1.42203545532284E-10"
+        ixz="-2.05846013293425E-12"
+        iyy="2.72472686218208E-06"
+        iyz="-4.19855089390514E-12"
+        izz="3.84037008636493E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/small_roll_5_right.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/small_roll_5_right.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="small_roll_5_joint_right"
+    type="continuous">
+    <origin
+      xyz="-0.0716996713486693 -0.0817584230770278 -0.00617675239535567"
+      rpy="1.02011494290748 1.5707963267949 0" />
+    <parent
+      link="front_right_wheel" />
+    <child
+      link="small_roll_5_right" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="small_roll_6_right">
+    <inertial>
+      <origin
+        xyz="-4.48542609721159E-08 -3.58621182305896E-07 -0.0205456725008928"
+        rpy="0 0 0" />
+      <mass
+        value="0.0134691968103795" />
+      <inertia
+        ixx="2.72445750716609E-06"
+        ixy="1.42053800130816E-10"
+        ixz="-2.33725882400911E-12"
+        iyy="2.72479338160007E-06"
+        iyz="6.31414455478276E-12"
+        izz="3.8403748948371E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/small_roll_6_right.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/small_roll_6_right.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="small_roll_6_joint_right"
+    type="continuous">
+    <origin
+      xyz="-0.00994985727680819 -0.108287963115568 -0.00617675239535614"
+      rpy="0.391796412189513 1.5707963267949 0" />
+    <parent
+      link="front_right_wheel" />
+    <child
+      link="small_roll_6_right" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="small_roll_7_right">
+    <inertial>
+      <origin
+        xyz="2.11937160321529E-08 3.30406264292815E-07 -0.0205456772968344"
+        rpy="0 0 0" />
+      <mass
+        value="0.0134692290112241" />
+      <inertia
+        ixx="2.72451552939442E-06"
+        ixy="1.64815618750553E-10"
+        ixz="-1.98035539523516E-12"
+        iyy="2.72475807563592E-06"
+        iyz="-8.04174435487121E-12"
+        izz="3.84040050069841E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/small_roll_7_right.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/small_roll_7_right.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="small_roll_7_joint_right"
+    type="continuous">
+    <origin
+      xyz="0.0556004640915764 -0.0934551818164545 -0.00617675239535659"
+      rpy="-0.236522118528446 1.5707963267949 0" />
+    <parent
+      link="front_right_wheel" />
+    <child
+      link="small_roll_7_right" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="small_roll_8_right">
+    <inertial>
+      <origin
+        xyz="-2.45882231131311E-07 -4.17318848811021E-07 -0.0205457195947942"
+        rpy="0 0 0" />
+      <mass
+        value="0.0134690648085606" />
+      <inertia
+        ixx="2.7244890937721E-06"
+        ixy="1.83337175562515E-10"
+        ixz="1.05525581055782E-11"
+        iyy="2.72474056925734E-06"
+        iyz="1.75761856373465E-11"
+        izz="3.84036206779893E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/small_roll_8_right.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/small_roll_8_right.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="small_roll_8_joint_right"
+    type="continuous">
+    <origin
+      xyz="0.0999132979672401 -0.0429256974882564 -0.00617675239535692"
+      rpy="-0.9052 1.5707963267949 0" />
+    <parent
+      link="front_right_wheel" />
+    <child
+      link="small_roll_8_right" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="small_roll_9_right">
+    <inertial>
+      <origin
+        xyz="3.21551464066427E-08 1.78689159469059E-07 -0.0205457098179438"
+        rpy="0 0 0" />
+      <mass
+        value="0.0134689227705462" />
+      <inertia
+        ixx="2.72443833481252E-06"
+        ixy="1.85668893758519E-10"
+        ixz="2.8726430434087E-13"
+        iyy="2.7247781478548E-06"
+        iyz="1.01513702196286E-11"
+        izz="3.8403503714228E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/small_roll_9_right.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/small_roll_9_right.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="small_roll_9_joint_right"
+    type="continuous">
+    <origin
+      xyz="0.106062647947508 0.02399994428966 -0.00617675239535695"
+      rpy="-1.5066 1.5707963267949 0" />
+    <parent
+      link="front_right_wheel" />
+    <child
+      link="small_roll_9_right" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="small_roll_10_right">
+    <inertial>
+      <origin
+        xyz="-7.96001291547555E-08 -1.06518183384807E-07 -0.0205456912954215"
+        rpy="0 0 0" />
+      <mass
+        value="0.013468870952663" />
+      <inertia
+        ixx="2.72472564860628E-06"
+        ixy="2.46874308608349E-10"
+        ixz="2.76936374877843E-11"
+        iyy="2.72445694593505E-06"
+        iyz="1.61245762815571E-11"
+        izz="3.84031516511287E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/small_roll_10_right.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/small_roll_10_right.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="small_roll_10_joint_right"
+    type="continuous">
+    <origin
+      xyz="0.0716996713486349 0.0817584230770306 -0.0061767523953567"
+      rpy="-1.0186 -1.5707963267949 0" />
+    <parent
+      link="front_right_wheel" />
+    <child
+      link="small_roll_10_right" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="big_roll_1_right">
+    <inertial>
+      <origin
+        xyz="-3.22940673674887E-07 -5.69080730428162E-07 0.0133342338589086"
+        rpy="0 0 0" />
+      <mass
+        value="0.0297382842527988" />
+      <inertia
+        ixx="1.24240002893407E-05"
+        ixy="1.35646308424445E-10"
+        ixz="-2.98948973237251E-11"
+        iyy="1.24240042645113E-05"
+        iyz="-6.57339805786032E-11"
+        izz="1.73641819331902E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/big_roll_1_right.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/big_roll_1_right.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="big_roll_1_joint_right"
+    type="continuous">
+    <origin
+      xyz="0.0640605730538768 0.0767283460760856 -0.00621164281077846"
+      rpy="-0.3903 -1.5707963267949 0" />
+    <parent
+      link="front_right_wheel" />
+    <child
+      link="big_roll_1_right" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="big_roll_2_right">
+    <inertial>
+      <origin
+        xyz="1.02555349240641E-07 -5.54201153107892E-07 0.0133343447541416"
+        rpy="0 0 0" />
+      <mass
+        value="0.029737994270618" />
+      <inertia
+        ixx="1.24236729262535E-05"
+        ixy="2.3060467930988E-10"
+        ixz="4.85865044995517E-11"
+        iyy="1.24244435622429E-05"
+        iyz="-9.04809824601651E-11"
+        izz="1.73643679406622E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/big_roll_2_right.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/big_roll_2_right.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="big_roll_2_joint_right"
+    type="continuous">
+    <origin
+      xyz="0.0067263020136652 0.099728396020319 -0.00621164281077805"
+      rpy="2.90507053506136 1.5707963267949 0" />
+    <parent
+      link="front_right_wheel" />
+    <child
+      link="big_roll_2_right" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="big_roll_3_right">
+    <inertial>
+      <origin
+        xyz="-3.48669225408438E-07 -6.50882253983021E-07 0.0133342594133585"
+        rpy="0 0 0" />
+      <mass
+        value="0.0297381698850025" />
+      <inertia
+        ixx="1.24240350099403E-05"
+        ixy="5.20712561162858E-11"
+        ixz="-3.17562722830837E-11"
+        iyy="1.24238365675984E-05"
+        iyz="-8.0634323193529E-11"
+        izz="1.73640564278498E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/big_roll_3_right.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/big_roll_3_right.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="big_roll_3_joint_right"
+    type="continuous">
+    <origin
+      xyz="-0.0531771877771763 0.0846355883283003 -0.00621164281077763"
+      rpy="0.906 -1.5707963267949 0" />
+    <parent
+      link="front_right_wheel" />
+    <child
+      link="big_roll_3_right" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="big_roll_4_right">
+    <inertial>
+      <origin
+        xyz="3.56203632784213E-07 6.11056610866356E-07 0.0133342946202648"
+        rpy="0 0 0" />
+      <mass
+        value="0.0297381065865697" />
+      <inertia
+        ixx="1.24240691142343E-05"
+        ixy="-3.83326084331198E-11"
+        ixz="3.6749227548048E-11"
+        iyy="1.24240621499564E-05"
+        iyz="8.29621991932799E-11"
+        izz="1.73643486944203E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/big_roll_4_right.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/big_roll_4_right.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="big_roll_4_joint_right"
+    type="continuous">
+    <origin
+      xyz="-0.092768799263278 0.037214862552715 -0.00621164281077735"
+      rpy="1.64843347362544 1.5707963267949 0" />
+    <parent
+      link="front_right_wheel" />
+    <child
+      link="big_roll_4_right" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="big_roll_5_right">
+    <inertial>
+      <origin
+        xyz="-1.67705590026213E-07 -3.73835779887699E-07 0.0133343218930245"
+        rpy="0 0 0" />
+      <mass
+        value="0.0297380517537344" />
+      <inertia
+        ixx="1.2423809906342E-05"
+        ixy="-2.60351030916521E-10"
+        ixz="-1.04032728480463E-10"
+        iyy="1.24242042116746E-05"
+        iyz="3.62726118896877E-11"
+        izz="1.73642480071197E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/big_roll_5_right.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/big_roll_5_right.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="big_roll_5_joint_right"
+    type="continuous">
+    <origin
+      xyz="-0.0969258825263302 -0.0244206758313507 -0.0062116428107773"
+      rpy="1.02011494290748 1.5707963267949 0" />
+    <parent
+      link="front_right_wheel" />
+    <child
+      link="big_roll_5_right" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="big_roll_6_right">
+    <inertial>
+      <origin
+        xyz="-3.70093748286449E-07 6.54012487499855E-07 0.0133343120054319"
+        rpy="0 0 0" />
+      <mass
+        value="0.029738173291768" />
+      <inertia
+        ixx="1.2423718281148E-05"
+        ixy="-2.06084296466796E-10"
+        ixz="-7.51266769659902E-11"
+        iyy="1.24243902524623E-05"
+        iyz="8.3434179310576E-11"
+        izz="1.73643380403842E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/big_roll_6_right.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/big_roll_6_right.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="big_roll_6_joint_right"
+    type="continuous">
+    <origin
+      xyz="-0.0640605730539097 -0.0767283460760845 -0.00621164281077755"
+      rpy="0.391796412189515 1.5707963267949 0" />
+    <parent
+      link="front_right_wheel" />
+    <child
+      link="big_roll_6_right" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="big_roll_7_right">
+    <inertial>
+      <origin
+        xyz="-2.53956132789668E-07 -8.74767854208702E-07 0.0133342438695383"
+        rpy="0 0 0" />
+      <mass
+        value="0.0297383675593661" />
+      <inertia
+        ixx="1.2424046147214E-05"
+        ixy="7.48114482503308E-11"
+        ixz="-1.48574380859489E-11"
+        iyy="1.24240871369315E-05"
+        iyz="-7.61022368390209E-11"
+        izz="1.73643212806698E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/big_roll_7_right.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/big_roll_7_right.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="big_roll_7_joint_right"
+    type="continuous">
+    <origin
+      xyz="-0.00672630201369784 -0.0997283960203175 -0.00621164281077796"
+      rpy="-0.236522118528446 1.5707963267949 0" />
+    <parent
+      link="front_right_wheel" />
+    <child
+      link="big_roll_7_right" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="big_roll_8_right">
+    <inertial>
+      <origin
+        xyz="-8.66101863561397E-08 5.57800373890416E-07 0.0133343283700185"
+        rpy="0 0 0" />
+      <mass
+        value="0.0297380021092876" />
+      <inertia
+        ixx="1.24238028477304E-05"
+        ixy="2.75804012772567E-10"
+        ixz="-1.27322180497831E-11"
+        iyy="1.24241697425352E-05"
+        iyz="1.16985542588023E-10"
+        izz="1.73642073167597E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/big_roll_8_right.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/big_roll_8_right.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="big_roll_8_joint_right"
+    type="continuous">
+    <origin
+      xyz="0.0531771877771434 -0.0846355883282985 -0.00621164281077838"
+      rpy="-0.906 1.5707963267949 0" />
+    <parent
+      link="front_right_wheel" />
+    <child
+      link="big_roll_8_right" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="big_roll_9_right">
+    <inertial>
+      <origin
+        xyz="9.91655115800683E-08 4.54701785779221E-07 0.0133343519468269"
+        rpy="0 0 0" />
+      <mass
+        value="0.0297379822263157" />
+      <inertia
+        ixx="1.24240786952629E-05"
+        ixy="2.67016989948496E-10"
+        ixz="3.24548525408267E-11"
+        iyy="1.2424118992355E-05"
+        iyz="1.03613768260985E-10"
+        izz="1.73644589054324E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/big_roll_9_right.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/big_roll_9_right.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="big_roll_9_joint_right"
+    type="continuous">
+    <origin
+      xyz="0.0927687992632449 -0.0372148625527129 -0.00621164281077866"
+      rpy="-1.497 1.5707963267949 0" />
+    <parent
+      link="front_right_wheel" />
+    <child
+      link="big_roll_9_right" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="big_roll_10_right">
+    <inertial>
+      <origin
+        xyz="-2.42610582262826E-07 5.54515665829314E-07 0.0133343346066156"
+        rpy="0 0 0" />
+      <mass
+        value="0.0297379896592856" />
+      <inertia
+        ixx="1.24235695981074E-05"
+        ixy="5.53502729091109E-11"
+        ixz="-5.90300394912157E-11"
+        iyy="1.24244141212464E-05"
+        iyz="9.81273573533432E-11"
+        izz="1.73642211430712E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/big_roll_10_right.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="file://$(find oseater_robot_des)/meshes/big_roll_10_right.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="big_roll_10_joint_right"
+    type="continuous">
+    <origin
+      xyz="0.0969258825262964 0.0244206758313538 -0.00621164281077868"
+      rpy="-1.0186 -1.5707963267949 0" />
+    <parent
+      link="front_right_wheel" />
+    <child
+      link="big_roll_10_right" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link name="lidar"/>
+  <joint name="lidar_joint" type="fixed">
+    <origin xyz="0.0 0.0 0.5" rpy="0.0 0.0 0.0"/>
+    <parent link="base_link"/>
+    <child link="lidar"/>
+  </joint>
+
+  <gazebo>
+    <plugin filename="ignition-gazebo-sensors-system" name="ignition::gazebo::systems::Sensors">
+            <render_engine>ogre2</render_engine>
+        </plugin>
+    <plugin
+      filename="ignition-gazebo-diff-drive-system"
+      name="ignition::gazebo::systems::DiffDrive">
+      <left_joint>rear_left_wheel_joint</left_joint>
+      <right_joint>rear_right_wheel_joint</right_joint>
+      <left_joint>front_left_wheel_joint</left_joint>
+      <right_joint>front_right_wheel_joint</right_joint>
+      <wheel_separation>1.25</wheel_separation>
+      <wheel_radius>0.355</wheel_radius>
+      <max_linear_acceleration>5</max_linear_acceleration>
+      <min_linear_acceleration>-5</min_linear_acceleration>
+      <max_angular_acceleration>5</max_angular_acceleration>
+      <min_angular_acceleration>-5</min_angular_acceleration>
+      <max_linear_velocity>100.0</max_linear_velocity>
+      <min_linear_velocity>-100.0</min_linear_velocity>
+      <max_angular_velocity>5</max_angular_velocity>
+      <min_angular_velocity>-5</min_angular_velocity>
+      <topic>/cmd_vel</topic>
+      <tf_topic>/tf</tf_topic>
+
+    </plugin>
+
+    <plugin
+      filename="ignition-gazebo-joint-state-publisher-system"
+      name="ignition::gazebo::systems::JointStatePublisher">
+    </plugin>
+
+  </gazebo>
+
+  <gazebo reference="lidar">
+    <sensor name="hls_lfcd_lds" type="gpu_lidar">
+        <always_on>true</always_on>
+        <visualize>true</visualize>
+        <!-- <pose>-0.032 0 0.171 0 0 0</pose> -->
+        <update_rate>50</update_rate>
+        <topic>/pc2</topic>
+        <ignition_frame_id>lidar</ignition_frame_id>
+        <lidar>
+          <scan>
+            <horizontal>
+              <samples>360</samples>
+              <resolution>1.000000</resolution>
+              <min_angle>0.000000</min_angle>
+              <max_angle>6.280000</max_angle>
+            </horizontal>
+            <vertical>
+              <samples>16</samples>
+              <resolution>1</resolution>
+              <min_angle>-0.261799</min_angle>
+              <max_angle>0.261799</max_angle>
+            </vertical>
+          </scan>
+          <range>
+            <min>0.12</min>
+            <max>10.0</max>
+            <resolution>0.015000</resolution>
+          </range>
+          <noise>
+            <type>gaussian</type>
+            <mean>0.0</mean>
+            <stddev>0.01</stddev>
+          </noise>
+        </lidar>
+      </sensor>
+  </gazebo>
+
+
+</robot>
