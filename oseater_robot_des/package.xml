@@ -3,9 +3,9 @@
 <package format="3">
   <name>oseater_robot_des</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
-  <maintainer email="waseem@todo.todo">waseem</maintainer>
-  <license>TODO: License declaration</license>
+  <description>Oseater mobile robot model (mecanum front wheels, differential-drive rear wheels) with a front 3D lidar and an RGB-D camera, plus Gazebo worlds, RViz config and launch files.</description>
+  <maintainer email="waseemsajjad1109@gmail.com">Waseem Sajjad</maintainer>
+  <license>Apache-2.0</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
   <exec_depend>urdf</exec_depend>

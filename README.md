@@ -28,25 +28,17 @@ source install/setup.bash
 ros2 launch oseater_perception demo.launch.py
 ~~~
 
-## Oseater Robot Description
+## The robot
 
-### Overview
+Oseater combines front mecanum wheels, for some sideways motion, with a rear differential drive for
+grip and steering. The rear wheels resist sliding sideways, so the robot is only partly
+omnidirectional and needs custom inverse kinematics.
 
-The `oseater_robot_des` package provides a ROS-compatible description for a custom four-wheeled mobile robot named "Oseater." This robot employs a hybrid wheel configuration:
+## Contact
 
-- **Front wheels**: Mecanum wheels, enabling components of lateral and diagonal motion.
-- **Rear wheels**: Standard wheels configured for differential drive, providing primary forward/reverse movement and turning through speed differentiation.
+Waseem Sajjad · waseemsajjad1109@gmail.com · linkedin.com/in/waseem-sajjad-762956133
 
-This design represents a non-standard hybrid approach, distinct from conventional full-Mecanum omnidirectional platforms or pure differential-drive systems. The configuration seeks to combine partial omnidirectional capabilities with enhanced traction and stability, particularly in forward-directed tasks.
-
-### Key Design Characteristics
-
-#### Advantages
-- Partial lateral maneuverability from front Mecanum wheels.
-- Improved grip and pushing force from rear conventional wheels.
-- Potential cost reduction compared to a full four-Mecanum setup.
-
-#### Challenges
-- Limited true omnidirectional movement due to rear wheel resistance to sideways sliding.
-- Increased complexity in kinematic modeling and control algorithms.
-- Requirement for custom inverse kinematics to coordinate front and rear wheel velocities effectively.
+---
+© 2026 Waseem Sajjad. Licensed under the [Apache License 2.0](LICENSE). The YOLO model and the
+walking-person mesh have their own licences, listed under
+[Third-party](oseater_perception/README.md#third-party).

@@ -3,8 +3,8 @@
   <name>oseater_perception</name>
   <version>0.1.0</version>
   <description>Person detection and tracking for the Oseater robot: RGB-D camera (YOLO) fused with 3D lidar clustering.</description>
-  <maintainer email="waseem@todo.todo">waseem</maintainer>
-  <license>TODO: License declaration</license>
+  <maintainer email="waseemsajjad1109@gmail.com">Waseem Sajjad</maintainer>
+  <license>Apache-2.0</license>
 
   <exec_depend>rclpy</exec_depend>
   <exec_depend>sensor_msgs</exec_depend>
