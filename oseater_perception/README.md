@@ -5,7 +5,7 @@ Person detection and tracking for a mobile robot in Gazebo Sim, using an RGB-D c
 CLEAR / SLOW / STOP zone in front of the robot. A benchmark measures how accurate this is and how
 much power it costs on the machine it runs on.
 
-![Demo: Gazebo Sim and RViz with the person tracked](docs/figures/demo.gif)
+![Demo: Gazebo Sim and RViz with the person tracked](../docs/demo.gif)
 
 *Gazebo Sim (left) and RViz (right), played at 5x speed: the camera and lidar track the
 walking person, and the label above the robot shows the CLEAR / SLOW / STOP zone.*
@@ -40,9 +40,9 @@ noticeable share of a CPU thread on that alone. Fusion reads the fixed sensor mo
 Measured on an HP ZBook 15 G6 (Core i7-9850H, Quadro T1000) with Gazebo Sim 8 and ROS 2 Humble,
 using the benchmark described below: a simulated person walks a fixed 22 s path in front of the
 robot, and every output is compared with the person's exact position over two loops per setting.
-Full report: [docs/benchmark/report.md](docs/benchmark/report.md).
+Full report: [docs/benchmark/report.md](../docs/benchmark/report.md).
 
-![Accuracy and power added by perception](docs/benchmark/figures/summary.png)
+![Accuracy and power added by perception](../docs/benchmark/figures/summary.png)
 
 | | YOLO on the GPU | YOLO on the CPU |
 |---|---|---|
@@ -69,7 +69,7 @@ Full report: [docs/benchmark/report.md](docs/benchmark/report.md).
   per scan against 9.2 ms for the Python version (measured on a 2-core cloud machine), with the
   same output.
 
-![Tracking against the true path](docs/benchmark/figures/tracking.png)
+![Tracking against the true path](../docs/benchmark/figures/tracking.png)
 
 Position errors include the gap between the body surface the sensors see and the body centre.
 One simulated person on flat, empty ground: these are simulation results, not real-world

@@ -1,6 +1,6 @@
 # Oseater robot: camera + lidar person tracking (ROS 2 Humble, Gazebo Sim 8)
 
-![Gazebo Sim and RViz with the person tracked](oseater_perception/docs/figures/demo.gif)
+![Gazebo Sim and RViz with the person tracked](docs/demo.gif)
 
 The Oseater robot in simulation, with a front 3D lidar and an RGB-D camera. The perception stack
 detects a person with both sensors, tracks them, and reports a CLEAR / SLOW / STOP zone ahead of
