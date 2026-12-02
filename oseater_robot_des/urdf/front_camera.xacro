@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://ros.org/wiki/xacro">
+
+  <xacro:arg name="camera_width" default="640"/>
+  <xacro:arg name="camera_height" default="480"/>
+  <xacro:arg name="camera_rate" default="10"/>
+
+  <!-- Front RGB-D camera (generic, D435-like field of view), just in front of the body's front panel.
+       Frames only: no visual or collision.
+         camera_link          : X forward, Z up
+         camera_optical_frame : Z forward, X right, Y down (frame of the images)
+       Measure the real mounting position before using this on hardware. -->
+
+  <xacro:macro name="front_camera" params="parent x y z pitch">
+    <joint name="camera_joint" type="fixed">
+      <origin xyz="${x} ${y} ${z}" rpy="0 ${pitch} 0"/>
+      <parent link="${parent}"/>
+      <child link="camera_link"/>
+    </joint>
+    <link name="camera_link"/>
+
+    <joint name="camera_optical_joint" type="fixed">
+      <origin xyz="0 0 0" rpy="${-pi/2} 0 ${-pi/2}"/>
+      <parent link="camera_link"/>
+      <child link="camera_optical_frame"/>
+    </joint>
+    <link name="camera_optical_frame"/>
+
+    <gazebo reference="${parent}">
+      <sensor name="front_rgbd" type="rgbd_camera">
+        <pose>${x} ${y} ${z} 0 ${pitch} 0</pose>
+        <topic>camera</topic>
+        <gz_frame_id>camera_optical_frame</gz_frame_id>
+        <update_rate>$(arg camera_rate)</update_rate>
+        <always_on>true</always_on>
+        <camera>
+          <horizontal_fov>1.5184</horizontal_fov>
+          <image><width>$(arg camera_width)</width><height>$(arg camera_height)</height><format>R8G8B8</format></image>
+          <clip><near>0.1</near><far>30.0</far></clip>
+          <optical_frame_id>camera_optical_frame</optical_frame_id>
+        </camera>
+      </sensor>
+    </gazebo>
+  </xacro:macro>
+</robot>

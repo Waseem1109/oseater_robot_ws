@@ -1,0 +1,69 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://ros.org/wiki/xacro">
+
+  <!-- Hesai OT128. Frames:
+         lidar_link  : optical centre, REP-103 (X forward). Gazebo cloud is published here.
+         hesai_lidar : sensor-native axes (+Y = 0 deg azimuth). Real driver cloud is published here.
+       Assumes the sensor's 0 deg azimuth faces robot forward. Verify on hardware. -->
+
+  <xacro:arg name="lidar_h_samples" default="900"/>
+  <xacro:arg name="lidar_visualize" default="false"/>
+
+  <xacro:macro name="hesai_ot128" params="parent x y z rpy h_samples visualize">
+    <joint name="lidar_joint" type="fixed">
+      <origin xyz="${x} ${y} ${z}" rpy="${rpy}"/>
+      <parent link="${parent}"/>
+      <child link="lidar_link"/>
+    </joint>
+
+    <!-- Frame only: the sensor body is already part of the base_link mesh. -->
+    <link name="lidar_link"/>
+
+    <joint name="hesai_lidar_joint" type="fixed">
+      <origin xyz="0 0 0" rpy="0 0 ${-pi/2}"/>
+      <parent link="lidar_link"/>
+      <child link="hesai_lidar"/>
+    </joint>
+    <link name="hesai_lidar"/>
+
+    <!-- URDF to SDF lumps fixed joints into base_link, so the sensor goes on base_link with an explicit pose. -->
+    <gazebo reference="${parent}">
+      <sensor name="hesai_ot128" type="gpu_lidar">
+        <pose>${x} ${y} ${z} ${rpy}</pose>
+        <topic>lidar</topic>
+        <gz_frame_id>lidar_link</gz_frame_id>
+        <update_rate>10</update_rate>
+        <always_on>true</always_on>
+        <visualize>${visualize}</visualize>
+        <lidar>
+          <scan>
+            <horizontal>
+              <samples>${h_samples}</samples>
+              <resolution>1</resolution>
+              <min_angle>-1.57</min_angle>
+              <!-- one step short of +pi so the seam ray is not duplicated -->
+              <max_angle>1.57</max_angle>
+            </horizontal>
+            <vertical>
+              <!-- Evenly spaced. The real OT128 is denser near the horizon. -->
+              <samples>128</samples>
+              <resolution>1</resolution>
+              <min_angle>${radians(-25)}</min_angle>
+              <max_angle>${radians(15)}</max_angle>
+            </vertical>
+          </scan>
+          <range>
+            <min>0.3</min>
+            <max>200.0</max>
+            <resolution>0.004</resolution>
+          </range>
+          <noise>
+            <type>gaussian</type>
+            <mean>0.0</mean>
+            <stddev>0.01</stddev>
+          </noise>
+        </lidar>
+      </sensor>
+    </gazebo>
+  </xacro:macro>
+</robot>

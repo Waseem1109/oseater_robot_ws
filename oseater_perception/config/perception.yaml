@@ -1,0 +1,23 @@
+lidar_detector:
+  ros__parameters:
+    sensor_height: 0.376      # lidar optical centre above ground, m
+    max_range: 8.0
+    half_fov_deg: 82.0        # crops the robot's own body at the edges
+    cluster_radius: 0.25
+    min_points: 20
+    reliable_input: true      # false if the lidar driver publishes best effort
+camera_detector:
+  ros__parameters:
+    model: "~/.cache/oseater_perception/yolov8n-seg.pt"
+    confidence: 0.5
+    image_size: 480           # 640 is slower with the same accuracy in the test; 320 misses frames
+    device: "auto"            # "auto", "cpu" or "cuda:0"
+    reliable_input: true      # false if the camera driver publishes best effort
+person_fusion:
+  ros__parameters:
+    fusion_gate: 0.7          # max camera-lidar distance for a match, m
+    robot_front_x: 0.67
+    corridor_half_width: 1.0
+    stop_distance: 1.5        # from the robot's front, m
+    slow_distance: 3.0
+    ground_z: -0.213

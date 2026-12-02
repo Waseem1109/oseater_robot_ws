@@ -10,7 +10,7 @@ find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
 find_package(rclpy REQUIRED)
 
-install(DIRECTORY urdf meshes launch worlds rviz
+install(DIRECTORY urdf meshes launch worlds rviz config
   DESTINATION share/${PROJECT_NAME}
 )
 
