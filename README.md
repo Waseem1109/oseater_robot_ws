@@ -17,7 +17,7 @@ the robot. The GIF plays at 5x speed.
 frame than on the GPU, at the same accuracy. Details and method:
 [oseater_perception](oseater_perception/README.md).
 
-This repository is the `src` folder of a ROS 2 workspace. Install the dependencies listed in the
+Install the dependencies listed in the
 [perception README](oseater_perception/README.md), then:
 
 ~~~bash
